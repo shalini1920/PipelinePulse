@@ -12,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/docker")
-@CrossOrigin(origins = "http://localhost:5173")
+
 public class DockerController {
 
     @Value("${app.docker.enabled:true}")

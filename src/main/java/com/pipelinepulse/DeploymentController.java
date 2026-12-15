@@ -7,7 +7,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/deployments")
-@CrossOrigin(origins = "http://localhost:5173")
+
 public class DeploymentController {
 
     private final DeploymentRepository deploymentRepository;
