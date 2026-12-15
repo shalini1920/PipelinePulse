@@ -1,7 +1,10 @@
 
 package com.pipelinepulse;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -12,8 +15,18 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 public class DockerController {
 
+    @Value("${app.docker.enabled:true}")
+    private boolean dockerEnabled;
+
     @GetMapping("/containers")
     public List<String> getContainers() {
+
+        if (!dockerEnabled) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                "Docker monitoring is disabled in this environment."
+            );
+        }
 
         List<String> containers = new ArrayList<>();
 
